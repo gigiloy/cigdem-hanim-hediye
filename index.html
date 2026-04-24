@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Çiğdem Hanım'a — Doğum Gününüz Kutlu Olsun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink-deep:#D4537E;
+  --pink-mid:#ED93B1;
+  --pink-soft:#F4C0D1;
+  --pink-cream:#FBEAF0;
+  --peach:#F0997B;
+  --ink:#3d2a35;
+  --ink-soft:#6b4e5d;
+  --paper:#fff9f4;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(244,192,209,.55), transparent 55%),
+    radial-gradient(ellipse at 80% 40%, rgba(240,153,123,.35), transparent 60%),
+    radial-gradient(ellipse at 50% 90%, rgba(237,147,177,.4), transparent 55%),
+    var(--pink-cream);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* Floating petals background */
+.petals{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.petal{
+  position:absolute;
+  width:14px;height:14px;
+  background:radial-gradient(circle at 30% 30%,var(--pink-soft),var(--pink-mid));
+  border-radius:50% 10% 50% 10%;
+  opacity:.55;
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  0%{transform:translate(0,-10vh) rotate(0deg)}
+  100%{transform:translate(20vw,110vh) rotate(540deg)}
+}
+
+.container{
+  position:relative;
+  z-index:1;
+  max-width:1100px;
+  margin:0 auto;
+  padding:48px 24px 80px;
+}
+
+/* Header */
+.badge{
+  display:inline-block;
+  padding:6px 14px;
+  border:1px solid var(--pink-deep);
+  border-radius:999px;
+  font-size:12px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--pink-deep);
+  background:rgba(255,255,255,.5);
+  backdrop-filter:blur(4px);
+}
+
+h1{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:clamp(34px,5.5vw,60px);
+  line-height:1.15;
+  margin:22px 0 14px;
+  color:var(--ink);
+  letter-spacing:-.01em;
+}
+h1 em{
+  font-style:italic;
+  color:var(--pink-deep);
+  font-weight:400;
+}
+
+.subtitle{
+  font-family:'Caveat',cursive;
+  font-size:clamp(22px,3vw,30px);
+  color:var(--ink-soft);
+  max-width:640px;
+  margin-bottom:8px;
+}
+
+header.hero{
+  text-align:center;
+  padding:40px 0 60px;
+}
+
+/* Section title */
+.section-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(26px,3.6vw,36px);
+  font-weight:600;
+  color:var(--pink-deep);
+  text-align:center;
+  margin-bottom:10px;
+}
+.section-sub{
+  text-align:center;
+  color:var(--ink-soft);
+  margin-bottom:36px;
+  font-size:15px;
+}
+
+/* Flower garden */
+.garden{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:22px 14px;
+  padding:28px 4px 56px;
+}
+@media (max-width:900px){.garden{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:640px){.garden{grid-template-columns:repeat(3,1fr);gap:18px 8px}}
+@media (max-width:380px){.garden{grid-template-columns:repeat(2,1fr)}}
+
+.flower-btn{
+  position:relative;
+  background:none;
+  border:none;
+  padding:6px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-family:inherit;
+  transition:transform .35s ease;
+}
+.flower-btn:hover,.flower-btn:focus-visible{transform:translateY(-4px) scale(1.05)}
+.flower-btn:focus-visible{outline:none}
+.flower-btn:focus-visible .flower-svg{filter:drop-shadow(0 0 12px var(--pink-deep))}
+
+.flower-svg{
+  width:100%;
+  max-width:120px;
+  aspect-ratio:1;
+  filter:drop-shadow(0 4px 10px rgba(212,83,126,.22));
+  transition:filter .3s ease;
+}
+.flower-btn:hover .flower-svg{filter:drop-shadow(0 6px 14px rgba(212,83,126,.4))}
+
+.year-label{
+  font-family:'Caveat',cursive;
+  font-size:18px;
+  color:var(--pink-deep);
+  font-weight:600;
+  opacity:.85;
+}
+
+.garden.dim .flower-btn:not(.active){
+  filter:blur(2px);
+  opacity:.3;
+  transform:scale(.92);
+  transition:all .4s ease;
+}
+.flower-btn.active{transform:scale(1.12)}
+.flower-btn.active .flower-svg{filter:drop-shadow(0 0 22px var(--pink-deep))}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(61,42,53,.6);
+  backdrop-filter:blur(6px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:100;
+  padding:24px;
+  animation:fadeIn .3s ease;
+}
+.modal-backdrop.open{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+.modal{
+  background:var(--paper);
+  border-radius:20px;
+  max-width:900px;
+  width:100%;
+  max-height:90vh;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  box-shadow:0 30px 80px rgba(212,83,126,.35);
+  animation:popIn .4s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+}
+@keyframes popIn{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+@media (max-width:720px){
+  .modal{grid-template-columns:1fr;max-height:94vh;overflow-y:auto}
+}
+
+.modal-img{
+  background:var(--pink-soft);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  min-height:320px;
+}
+.modal-img img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+@media (max-width:720px){
+  .modal-img{min-height:auto;max-height:55vh}
+  .modal-img img{height:auto}
+}
+
+.modal-text{
+  padding:42px 36px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px;
+}
+.modal-year{
+  font-family:'Caveat',cursive;
+  font-size:28px;
+  color:var(--pink-deep);
+}
+.modal-title{
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:600;
+  color:var(--ink);
+  line-height:1.2;
+}
+.modal-body{
+  color:var(--ink-soft);
+  font-size:16px;
+  line-height:1.7;
+}
+
+.modal-close{
+  position:absolute;
+  top:14px;right:14px;
+  width:38px;height:38px;
+  background:rgba(255,255,255,.95);
+  border:none;
+  border-radius:50%;
+  font-size:20px;
+  cursor:pointer;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,.15);
+  transition:all .2s;
+  z-index:2;
+}
+.modal-close:hover{background:var(--pink-deep);color:#fff;transform:rotate(90deg)}
+
+/* Memory cards */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin:40px 0;
+}
+@media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.cards{grid-template-columns:1fr}}
+
+.card{
+  background:rgba(255,255,255,.65);
+  backdrop-filter:blur(6px);
+  border:1px solid rgba(212,83,126,.18);
+  border-radius:18px;
+  padding:26px 28px;
+  cursor:pointer;
+  transition:all .35s ease;
+  overflow:hidden;
+}
+.card:hover{
+  background:rgba(255,255,255,.85);
+  transform:translateY(-3px);
+  box-shadow:0 12px 28px rgba(212,83,126,.18);
+}
+.card-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+.card-title{
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:600;
+  color:var(--pink-deep);
+}
+.card-arrow{
+  width:28px;height:28px;
+  border-radius:50%;
+  background:var(--pink-deep);
+  color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;
+  transition:transform .3s;
+  flex-shrink:0;
+}
+.card.open .card-arrow{transform:rotate(45deg)}
+.card-body{
+  max-height:0;
+  opacity:0;
+  transition:all .5s ease;
+  color:var(--ink-soft);
+  font-size:15.5px;
+  line-height:1.7;
+}
+.card.open .card-body{
+  max-height:400px;
+  opacity:1;
+  margin-top:16px;
+}
+
+/* Letter */
+.letter-wrap{
+  margin:56px 0 30px;
+  padding:46px 40px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,249,244,.95)),
+    repeating-linear-gradient(0deg,transparent 0,transparent 28px,rgba(212,83,126,.08) 28px,rgba(212,83,126,.08) 29px);
+  border-radius:6px;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.8) inset,
+    0 18px 40px rgba(212,83,126,.15),
+    0 3px 0 rgba(212,83,126,.1);
+  position:relative;
+  max-width:780px;
+  margin-left:auto;
+  margin-right:auto;
+  transform:rotate(-.4deg);
+}
+.letter-wrap::before{
+  content:"";
+  position:absolute;
+  top:-10px;left:50%;
+  width:90px;height:24px;
+  background:rgba(237,147,177,.45);
+  transform:translateX(-50%) rotate(-2deg);
+  box-shadow:0 2px 4px rgba(0,0,0,.08);
+  border-radius:2px;
+}
+.letter{
+  font-family:'Caveat',cursive;
+  font-size:24px;
+  line-height:1.55;
+  color:var(--ink);
+}
+.letter p{margin-bottom:14px}
+.letter .signature{
+  font-size:32px;
+  color:var(--pink-deep);
+  text-align:right;
+  margin-top:22px;
+}
+
+/* Footer note */
+.foot-note{
+  text-align:center;
+  margin-top:40px;
+  font-family:'Caveat',cursive;
+  font-size:22px;
+  color:var(--pink-deep);
+  opacity:.75;
+}
+
+/* Divider */
+.divider{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:50px 0 30px;
+  color:var(--pink-mid);
+}
+.divider::before,.divider::after{
+  content:"";
+  height:1px;
+  width:80px;
+  background:linear-gradient(90deg,transparent,var(--pink-mid),transparent);
+}
+</style>
+</head>
+<body>
+
+<div class="petals" id="petals"></div>
+
+<div class="container">
+
+  <header class="hero">
+    <span class="badge">2011 — 2026  ·  15 yıl</span>
+    <h1>Çiğdem Hanım'a<br><em>Doğum Gününüz Kutlu Olsun</em></h1>
+    <p class="subtitle">Sizinle geçen her yıla bir çiçek diktim.</p>
+  </header>
+
+  <section>
+    <h2 class="section-title">Yılların Çiçek Bahçesi</h2>
+    <p class="section-sub">Her çiçek bir yılı, bir anıyı saklar. Açmak için üzerine dokunun.</p>
+    <div class="garden" id="garden"></div>
+  </section>
+
+  <div class="divider">✿ ✿ ✿</div>
+
+  <section class="letter-wrap">
+    <div class="letter">
+      <p>Çiğdem Hanım,</p>
+      <p>Bugünün çiçekleri size. Her biri, sizinle geçen bir yılın minik bir hatırası — bir set, bir pasta, aynı kanepede geçen bir öğleden sonra.</p>
+      <p>Lavanta Film kanepesinde başladık. Projeler değişti, şehirler değişti, bazen işin adı bile değişti — ama yol aynı yol, yoldaş aynı yoldaş. Bugün hâlâ yan yana laptop açıp çalıştığımız bir karedeyiz.</p>
+      <p>Bir film gibi geçti, ama sahne sahne hatırlıyorum. Ve en güzeli: kamera hâlâ kayıtta, siz hâlâ yanımdasınız.</p>
+      <p>İyi ki varsınız. İyi ki doğdunuz.</p>
+      <p class="signature">— Gözde</p>
+    </div>
+  </section>
+
+  <p class="foot-note">Her çiçek bir yılı saklar.</p>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" role="document">
+    <button class="modal-close" id="modal-close" aria-label="Kapat">✕</button>
+    <div class="modal-img"><img id="modal-img" src="" alt=""></div>
+    <div class="modal-text">
+      <span class="modal-year" id="modal-year"></span>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-body" id="modal-body"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== Memory data =====
+const memories = [
+  {year:"Lavanta",       file:"3.jpg",                               title:"Lavanta Film ofisi — çekirdek kadro", text:"Başladığımız yer. Lavanta Film ofisinin kanepesinde, bir fincan kahvenin etrafında kurulan o ilk ekip."},
+  {year:"Avni Amca",     file:"IMG_7417.JPG",                        title:"Avni Amca'nın kısa film setinde",     text:"Hava öyle soğuktu ki nefes bile duman oluyordu. Ama o sarılmanın içinde kimse üşümedi."},
+  {year:"Avni Amca",     file:"IMG_7036.JPG",                        title:"Yine Avni Amca'nın setinde",          text:"Monitörün başında, tek bir sahneye bütün dikkatinizi verdiğiniz an. Setteki en sessiz ama en keskin bakış."},
+  {year:"Set",           file:"7T8A5365.JPG",                        title:"Bir kısa film seti",                  text:"Sahnenin kıyısında, düşünceli bir duruş. Sözsüz toplayan, yılmayan o sakin güç."},
+  {year:"Cannes",        file:"DSC06738.JPG",                        title:"Cannes Film Festivali — akşam yemeği", text:"Cannes'da bir akşam yemeği. Dört tabak, dört gülüş; bir şehrin tam ortasında kurulan sofra."},
+  {year:"Cannes",        file:"DSC06818.JPG",                        title:"Cannes'da bir sokak",                 text:"Taş bir Cannes sokağında ikimiz. Güneş, gölge, yol... Festival hep bu anları bize bırakır."},
+  {year:"Kasım '13",     file:"hjk.jpeg",                            title:"Malatya Film Festivali",              text:"Malatya Film Festivali — 19 Kasım 2013. Dört kadın, taş kayalar, keskin sonbahar güneşi. Festivalden çok bir dostluk fotoğrafı."},
+  {year:"Nisan '16",     file:"20160424_175305.jpg",                 title:"New Jersey'de bir doğum günü",        text:"Pembe pastanın arkasında, sizin gününüz. 24 Nisan."},
+  {year:"Aralık '16",    file:"20161224_214010949_iOS.jpg",          title:"New Jersey'de ilk Christmas yemeği",  text:"New Jersey'deki ilk Christmas yemeğimiz. Mavi galoşlar, sıcak bir salon, bir ev dolusu kahkaha. Unutulmaz."},
+  {year:"Ekim '17",      file:"IMG-20171025-WA0009.jpg",             title:"Bülent'in Amerika'ya gelişi",         text:"Cam arkasında şehir ışıkları, üçümüzün yüzünde aynı hafiflik."},
+  {year:"48. Yaş",       file:"20190424_123656.jpg",                 title:"48. yaş günü — Lavanta Ofisi'nde",    text:"Lavanta Ofisi'nde, 24 Nisan 2019. 48. yaşınız ve her doğum gününün baş rolü: o meşhur cheesecake. Ofisin en tatlı günü."},
+  {year:"Çekim",         file:"Screenshot_20191022-185814_Instagram.jpg", title:"Bir çekim günü",                 text:"Tüm ekip bir arada, siz her zamanki gibi ortada — kalbin ne tarafta olduğunu gösterir gibi."},
+  {year:"Eylül '21",     file:"IMG-20210917-WA0011.jpg",             title:"Keyifli bir gün",                     text:"17 Eylül 2021. Şeftalili pasta, mutfağın kokusu, ardı arkası kesilmeyen kahkaha."},
+  {year:"Theo '25",      file:"IMG_20250706_163634.jpg",             title:"Theo ve torba muhabbeti",             text:"Theo'nun kendini sevdirmesi. O öğleden sonra ikiniz de gülüyordunuz. 💘"},
+  {year:"Norns '26",     file:"IMG_20260311_171111.jpg",             title:"Norns grubu, evimde bir çalışma günü", text:"Laptoplar açık, ayaklar birbirine uzanmış — hâlâ birlikte çalışıyoruz."}
+];
+
+// ===== Flower colors =====
+const flowerPalettes = [
+  {petal:"#ED93B1", petalDark:"#D4537E", center:"#F0997B"},
+  {petal:"#F4C0D1", petalDark:"#ED93B1", center:"#D4537E"},
+  {petal:"#F0997B", petalDark:"#D4537E", center:"#FBEAF0"},
+  {petal:"#D4537E", petalDark:"#8B2D4F", center:"#F4C0D1"},
+  {petal:"#FBEAF0", petalDark:"#F4C0D1", center:"#ED93B1"}
+];
+
+// ===== Build flower SVG =====
+function flowerSVG(palette, spin){
+  const petals = [];
+  for(let i=0;i<8;i++){
+    const angle = i*45;
+    petals.push(`<ellipse cx="50" cy="22" rx="11" ry="20" fill="${palette.petal}" transform="rotate(${angle} 50 50)" opacity="0.92"/>`);
+  }
+  const innerPetals = [];
+  for(let i=0;i<8;i++){
+    const angle = i*45 + 22.5;
+    innerPetals.push(`<ellipse cx="50" cy="32" rx="6" ry="13" fill="${palette.petalDark}" transform="rotate(${angle} 50 50)" opacity="0.85"/>`);
+  }
+  return `
+    <svg class="flower-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        ${petals.join("")}
+        ${innerPetals.join("")}
+        <circle cx="50" cy="50" r="8" fill="${palette.center}"/>
+        <circle cx="50" cy="50" r="4" fill="${palette.petalDark}" opacity="0.6"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 50 50" to="360 50 50" dur="${spin}s" repeatCount="indefinite"/>
+      </g>
+    </svg>`;
+}
+
+// ===== Render garden =====
+const garden = document.getElementById("garden");
+memories.forEach((m,idx)=>{
+  const palette = flowerPalettes[idx % flowerPalettes.length];
+  const spin = 18 + (idx % 5)*5;   // different spin speeds
+  const rotate = (idx%2===0 ? 1 : -1) * (Math.random()*8+2);
+  const btn = document.createElement("button");
+  btn.className = "flower-btn";
+  btn.setAttribute("aria-label",`${m.year} anısını aç: ${m.title}`);
+  btn.style.setProperty("transform",`rotate(${rotate}deg)`);
+  btn.dataset.idx = idx;
+  btn.innerHTML = flowerSVG(palette, spin) + `<span class="year-label">${m.year}</span>`;
+  btn.addEventListener("click",()=>openModal(idx, btn));
+  garden.appendChild(btn);
+});
+
+// ===== Modal =====
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modal-img");
+const modalYear = document.getElementById("modal-year");
+const modalTitle = document.getElementById("modal-title");
+const modalBody = document.getElementById("modal-body");
+const modalClose = document.getElementById("modal-close");
+
+function openModal(idx, btn){
+  const m = memories[idx];
+  modalImg.src = "assets/photos/" + m.file;
+  modalImg.alt = m.title;
+  modalYear.textContent = m.year;
+  modalTitle.textContent = m.title;
+  modalBody.textContent = m.text;
+  modal.classList.add("open");
+  garden.classList.add("dim");
+  document.querySelectorAll(".flower-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal(){
+  modal.classList.remove("open");
+  garden.classList.remove("dim");
+  document.querySelectorAll(".flower-btn").forEach(b=>b.classList.remove("active"));
+  document.body.style.overflow = "";
+}
+
+modalClose.addEventListener("click",closeModal);
+modal.addEventListener("click",(e)=>{ if(e.target===modal) closeModal(); });
+document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") closeModal(); });
+
+// ===== Cards toggle =====
+document.querySelectorAll("[data-card]").forEach(card=>{
+  card.addEventListener("click",()=>card.classList.toggle("open"));
+});
+
+// ===== Floating petals =====
+const petalsWrap = document.getElementById("petals");
+for(let i=0;i<14;i++){
+  const p = document.createElement("div");
+  p.className = "petal";
+  p.style.left = Math.random()*100 + "vw";
+  p.style.top = Math.random()*100 + "vh";
+  p.style.animationDuration = (18 + Math.random()*22) + "s";
+  p.style.animationDelay = (-Math.random()*30) + "s";
+  p.style.transform = `scale(${0.6 + Math.random()*1.1})`;
+  const colors = ["#ED93B1","#F4C0D1","#F0997B","#D4537E"];
+  p.style.background = `radial-gradient(circle at 30% 30%, ${colors[i%4]}, transparent 70%)`;
+  petalsWrap.appendChild(p);
+}
+</script>
+
+</body>
+</html>
